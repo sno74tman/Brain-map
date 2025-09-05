@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tanner's Brain Map</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    background: #0a0a0a; 
+    color: #eee; 
+    padding: 20px; 
+    overflow-x: hidden;
+  }
+  h1 { 
+    text-align: center; 
+    color: #f5d547; 
+    text-shadow: 0 0 10px #f5d547; 
+  }
+  .node {
+    margin: 20px 0; 
+    cursor: pointer; 
+    border-radius: 10px;
+    padding: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .node:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255,255,255,0.3);
+  }
+  .node-title { font-weight: bold; padding: 10px; border-radius: 5px; }
+  .subnodes { display: none; margin-left: 20px; animation: fadein 0.5s; }
+  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+  
+  /* MRI-style colors */
+  .gold { background: radial-gradient(circle, #f5d547, #9a7d0a); color: #111; }
+  .purple { background: radial-gradient(circle, #9b59b6, #4a235a); color: #fff; }
+  .blue { background: radial-gradient(circle, #3498db, #154360); color: #fff; }
+  .red { background: radial-gradient(circle, #e74c3c, #641e16); color: #fff; }
+  .orange { background: radial-gradient(circle, #e67e22, #7e5109); color: #fff; }
+  .green { background: radial-gradient(circle, #2ecc71, #145a32); color: #111; }
+  .silver { background: radial-gradient(circle, #bdc3c7, #566573); color: #111; }
+  
+  a { color: #fff; text-decoration: underline; }
+  
+  /* Electric pulse effect */
+  .pulse {
+    position: absolute;
+    border-radius: 50%;
+    width: 10px; height: 10px;
+    background: rgba(255,255,255,0.8);
+    animation: pulseAnim 1s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulseAnim {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🧠 Tanner's Brain Map</h1>
+
+<div class="node gold" onclick="toggleNode(this)">
+  <div class="node-title">Prefrontal Cortex – Identity & Alter Egos</div>
+  <div class="subnodes">
+    <div><a href="#">Tman & Dark Mode Persona → 0724T14, 0715T16, 0715T19</a></div>
+    <div><a href="#">Alter Ego File → 0707T07, 0709T09</a></div>
+    <div><a href="#">Vibe & Aesthetic → 0904T09, 0902T03</a></div>
+  </div>
+</div>
+
+<div class="node purple" onclick="toggleNode(this)">
+  <div class="node-title">Hippocampus – Life Story & Memories</div>
+  <div class="subnodes">
+    <div><a href="#">Childhood / Detroit → 0724T14, 0902T04</a></div>
+    <div><a href="#">Family Dynamics → 0724T14, 0904T09</a></div>
+    <div><a href="#">Life Story Project → 0724T14, 0904T23:32</a></div>
+  </div>
+</div>
+
+<div class="node blue" onclick="toggleNode(this)">
+  <div class="node-title">Parietal / Occipital – Spiritual & Metaphysical</div>
+  <div class="subnodes">
+    <div><a href="#">Aura & Energy → 0902T16, 0902T04</a></div>
+    <div><a href="#">Hematite Rings → 0904T23:16, 0904T21:31</a></div>
+    <div><a href="#">Psychedelics / Plants → 0901T22, 0901T21</a></div>
+  </div>
+</div>
+
+<div class="node red" onclick="toggleNode(this)">
+  <div class="node-title">Motor Cortex – Tactical / Survival / Combat</div>
+  <div class="subnodes">
+    <div><a href="#">Tactical Gear → 0904T18:46, 0904T21:52</a></div>
+    <div><a href="#">Combat Skills → 0709T11, 0709T12</a></div>
+    <div><a href="#">Safehouse & Stash → 0709T09, 0709T12</a></div>
+  </div>
+</div>
+
+<div class="node orange" onclick="toggleNode(this)">
+  <div class="node-title">Temporal Lobe – Storytelling / Universe Building</div>
+  <div class="subnodes">
+    <div><a href="#">Interactive Storytelling → 0709T09, 0902T14</a></div>
+    <div><a href="#">Guild Breakdowns → 0902T14</a></div>
+    <div><a href="#">Grimoire / Lore → 0709T09, 0709T09</a></div>
+  </div>
+</div>
+
+<div class="node green" onclick="toggleNode(this)">
+  <div class="node-title">Cognitive Network – Mind Expansion / Knowledge</div>
+  <div class="subnodes">
+    <div><a href="#">Book of Deep Truths → 0709T09, 0904T09</a></div>
+    <div><a href="#">Numerology / Secret Patterns → 0902T14</a></div>
+    <div><a href="#">Philosophical Survival Codes → 0715T15</a></div>
+  </div>
+</div>
+
+<div class="node silver" onclick="toggleNode(this)">
+  <div class="node-title">Frontal / Executive – Tech & Apps</div>
+  <div class="subnodes">
+    <div><a href="#">App Ideas → 0902T16, 0902T04</a></div>
+    <div><a href="#">Visualizations → 0902T04</a></div>
+    <div><a href="#">Brain Map Clickable Directory → Current Plan / Vision</a></div>
+  </div>
+</div>
+
+<script>
+function toggleNode(element) {
+  const subnodes = element.querySelector('.subnodes');
+  subnodes.style.display = (subnodes.style.display === 'block') ? 'none' : 'block';
+  
+  // electric pulse effect
+  const pulse = document.createElement('div');
+  pulse.className = 'pulse';
+  element.appendChild(pulse);
+  setTimeout(() => { pulse.remove(); }, 1000);
+}
+</script>
+
+</body>
+</html>
